@@ -34,6 +34,9 @@ jobs:
       - name: Verify LCOV source mapping
         run: |
           grep -Fx 'SF:src/index.ts' lcov.info
+          grep -Fx 'SF:src/mic.ts' lcov.info
+          grep -Fx 'SF:src/worklet.ts' lcov.info
+          grep -Fx 'SF:src/yin.ts' lcov.info
           grep -Fx 'SF:scripts/check-deps.mjs' lcov.info
       - uses: SonarSource/sonarqube-scan-action@c7ee0f9df90b7aa20e8dcf9695dcfe2e7da5b4f2 # v7
         env:
