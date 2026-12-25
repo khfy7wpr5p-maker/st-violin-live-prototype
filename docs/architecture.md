@@ -1,4 +1,4 @@
-# VLP-03 mimarisi
+# VLP-04 mimarisi
 
 Çağıran bileşen tek kanallı Float32 tamponunu, Hz cinsinden örnekleme hızını
 ve oturumdaki ilk örnek indeksini sağlar. analyzeFrame üst veriyi doğrular ve
@@ -26,13 +26,22 @@ STRAdi ve Matchmaker ayrı ortamlarda kalır. Model ağırlıkları pakete girme
 ilk yüklemeden sonra uçak modunda uygulama kapatılıp açılarak sınanır.
 VoiceOver için başlatma, durdurma, metinle sonuç ve ayarlanabilir duyurular
 sınanır. Konuşmanın yanlış nota ilerlemesine yol açıp açmadığı kontrol edilir.
-Bu kontroller ve ürün entegrasyonu VLP-03 kapsamı dışındadır.
+Bu kontroller ve ürün entegrasyonu VLP-04 kapsamı dışındadır.
 
 ## Yerel ses akışı
 
 Kullanıcı eylemi → startMic → mono MediaStream → 48 kHz AudioContext →
-çıkışsız AudioWorklet → Yin → MessagePort üzerinden Hz veya null.
+çıkışsız AudioWorklet → Yin → MessagePort üzerinden startMic için Hz veya null.
 İşlemci değişken boyutlu blokları 960 örneklik tek bir çalışma tamponuna
 yazar. Giriş kopunca eksik pencere atılır. Ham örnekler porttan geçmez.
 İzin reddi, giriş kaybı, işlemci hatası ve açıkça durdurma ayrı sınanır.
 Aynı anda tek oturum açmak ve sayfadan çıkarken durdurmak çağıranın görevidir.
+
+## VLP-04 entonasyon yolu
+
+startIntonation, işlemciyi observations seçeneğiyle açar. Port üzerinden
+yalnızca Hz, RMS düzeyi ve YIN periyodiklik puanı geçer. Akış kesilince
+null gönderilir. Ana iş parçacığındaki Intonation nesnesi son 25 geçerli
+perdeyi, geçiş adaylarını ve düzey geçmişini oturum süresince işler.
+Ham ses kaydedilmez. Hedef oturum başında seçilir. Önceki startMic
+çağrılarının sonuç biçimi korunur. [Ölçüm ve sınırlar](vlp-04.md)

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { startMic } from '../dist/mic.js'
+import { startMic, startIntonation } from '../dist/mic.js'
 
 test('unavailable input', async () => {
   assert.equal((await startMic(() => {})).status, 'unsupported')
@@ -63,4 +63,10 @@ test('microphone refusal, initialization failure and cleanup', async t => {
   await next.stop()
   assert.equal(stopped, 3)
   assert.equal(closed, 3)
+  const readings = []
+  const live = await startIntonation(69, reading => readings.push(reading), 442)
+  for (let i = 0; i < 3; i++) node.port.onmessage({ data: {hz: 442, rms: 0.2, confidence: 1} })
+  assert.equal(readings[2].cents, 0)
+  assert.equal(readings[2].event, "onset")
+  await live.stop()
 })

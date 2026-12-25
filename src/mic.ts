@@ -1,3 +1,5 @@
+import { Intonation, type Observation, type Reading } from './intonation.js'
+
 type Session = { status: 'running', stop: () => Promise<void> }
 type Failure = { status: 'unsupported' | 'denied' | 'unavailable' }
 
@@ -5,12 +7,13 @@ function stopTracks(stream: MediaStream) {
   for (const track of stream.getTracks()) track.stop()
 }
 
-async function connect(stream: MediaStream, context: AudioContext,
-                       report: (hz: number | null) => void): Promise<Session> {
+async function connect<T>(stream: MediaStream, context: AudioContext,
+                       report: (data: T | null) => void, observations: boolean): Promise<Session> {
   await context.resume()
   await context.audioWorklet.addModule(new URL('./worklet.js', import.meta.url))
   const node = new AudioWorkletNode(context, 'violin-yin', {
-    channelCount: 1, channelCountMode: 'explicit', numberOfOutputs: 0
+    channelCount: 1, channelCountMode: 'explicit', numberOfOutputs: 0,
+    processorOptions: { observations }
   })
   const source = context.createMediaStreamSource(stream)
   const track = stream.getAudioTracks()[0]
@@ -38,7 +41,7 @@ async function connect(stream: MediaStream, context: AudioContext,
   return { status: 'running', stop }
 }
 
-export async function startMic(report: (hz: number | null) => void): Promise<Session | Failure> {
+async function openMic<T>(report: (data: T | null) => void, observations: boolean): Promise<Session | Failure> {
   if (!globalThis.navigator?.mediaDevices?.getUserMedia ||
       !globalThis.AudioContext || !globalThis.AudioWorkletNode) return { status: 'unsupported' }
   let stream: MediaStream | undefined
@@ -48,11 +51,20 @@ export async function startMic(report: (hz: number | null) => void): Promise<Ses
       audio: { channelCount: 1, echoCancellation: false, autoGainControl: false, noiseSuppression: false }
     })
     context = new AudioContext({ sampleRate: 48000 })
-    return await connect(stream, context, report)
+    return await connect(stream, context, report, observations)
   } catch (error) {
     if (stream) stopTracks(stream)
     await context?.close()
     const denied = error instanceof DOMException && error.name === 'NotAllowedError'
     return { status: denied ? 'denied' : 'unavailable' }
   }
+}
+
+export function startMic(report: (hz: number | null) => void) {
+  return openMic<number>(report, false)
+}
+
+export function startIntonation(midi: number, report: (reading: Reading | null) => void, a4 = 440) {
+  const tracker = new Intonation(midi, a4)
+  return openMic<Observation>(frame => report(tracker.update(frame)), true)
 }
