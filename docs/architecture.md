@@ -1,4 +1,4 @@
-# VLP-04 mimarisi
+# VLP-05 mimarisi
 
 Çağıran bileşen tek kanallı Float32 tamponunu, Hz cinsinden örnekleme hızını
 ve oturumdaki ilk örnek indeksini sağlar. analyzeFrame üst veriyi doğrular ve
@@ -18,7 +18,7 @@ ve tekrar sayısı kaydedilir. Gerçek cihaz performansı henüz ölçülmedi.
 ## Bağımlılıklar ve sonraki aşamalar
 
 Çalışma zamanı bağımlılığı yoktur. Derleyici TypeScript 5.9.3 (Apache-2.0)
-geliştirme bağımlılığıdır. Kilit dosyası ve kurulu paket denetlenir.
+geliştirme bağımlılığıdır. @xmldom/xmldom 0.9.12 (MIT) yalnızca Node deneyleri ve testleri içindir. Kilit dosyası ve kurulu paket denetlenir.
 YIN varyantı yerel TypeScript kodudur. Harici sinyal işleme paketi kullanılmaz.
 STRAdi ve Matchmaker ayrı ortamlarda kalır. Model ağırlıkları pakete girmez.
 
@@ -26,7 +26,7 @@ STRAdi ve Matchmaker ayrı ortamlarda kalır. Model ağırlıkları pakete girme
 ilk yüklemeden sonra uçak modunda uygulama kapatılıp açılarak sınanır.
 VoiceOver için başlatma, durdurma, metinle sonuç ve ayarlanabilir duyurular
 sınanır. Konuşmanın yanlış nota ilerlemesine yol açıp açmadığı kontrol edilir.
-Bu kontroller ve ürün entegrasyonu VLP-04 kapsamı dışındadır.
+Bu kontroller ve ürün entegrasyonu VLP-05 kapsamı dışındadır.
 
 ## Yerel ses akışı
 
@@ -45,3 +45,12 @@ null gönderilir. Ana iş parçacığındaki Intonation nesnesi son 25 geçerli
 perdeyi, geçiş adaylarını ve düzey geçmişini oturum süresince işler.
 Ham ses kaydedilmez. Hedef oturum başında seçilir. Önceki startMic
 çağrılarının sonuç biçimi korunur. [Ölçüm ve sınırlar](vlp-04.md)
+
+## VLP-05 konum takibi
+
+Tarayıcıdaki DOMParser ile okunan tek parti, tekrarları açılmış bir olay
+dizisine dönüşür. LiveFollower, 20 ms gözlemlerden Intonation ile nota
+başlangıcı çıkarır. Follower, notaları ve susları aynı olay numaralarıyla
+izler. Sonuçtaki position son kabul edilen konumdur. Durum belirsizse
+tüketici bu konumu doğru eşleşme olarak saymamalıdır. Python karşılaştırma
+aracı yalnızca bench dizininde çalışır. [Deney raporu](vlp-05.md)
