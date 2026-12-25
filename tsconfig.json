@@ -3,6 +3,7 @@
     "target": "ES2022",
     "module": "NodeNext",
     "strict": true,
+    "sourceMap": true,
     "noUncheckedIndexedAccess": true,
     "noEmitOnError": true,
     "declaration": true,

@@ -16,6 +16,9 @@ npm test
 `npm test` önce TypeScript derlemesini çalıştırır, ardından Node testlerini
 derlenen modüle uygular. Yalnızca derleme için `npm run build` kullanın.
 Çıktı `dist/` altındadır. İlk kurulumdan sonra testler ağ gerektirmez.
+`npm run coverage` testlerle birlikte bağımlılık denetimini çalıştırır ve
+TypeScript kaynaklarına eşlenmiş `lcov.info` dosyasını üretir. Sonar iş akışı
+taramadan önce raporda iki kaynak dosyasının da bulunduğunu doğrular.
 
 ## Denetimler
 
