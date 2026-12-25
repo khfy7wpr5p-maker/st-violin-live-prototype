@@ -1,7 +1,7 @@
 # st-violin-live-prototype
 
-VLP-02, tek sesli keman araştırması için bağımsız TypeScript altyapısıdır.
-Bu aşamada mikrofon, ses kaydı, gerçek perde algılama ve kullanıcı ekranı yoktur.
+VLP-03 tek sesli keman araştırması için yerel mikrofon ve YIN modülü sağlar.
+[Deney sonuçları ve sınırlar](docs/vlp-03.md) · [Mimari](docs/architecture.md)
 
 ## Yerel doğrulama
 
@@ -18,7 +18,7 @@ derlenen modüle uygular. Yalnızca derleme için `npm run build` kullanın.
 Çıktı `dist/` altındadır. İlk kurulumdan sonra testler ağ gerektirmez.
 `npm run coverage` testlerle birlikte bağımlılık denetimini çalıştırır ve
 TypeScript kaynaklarına eşlenmiş `lcov.info` dosyasını üretir. Sonar iş akışı
-taramadan önce raporda iki kaynak dosyasının da bulunduğunu doğrular.
+taramadan önce raporda temel kaynak dosyalarının bulunduğunu doğrular.
 
 ## Denetimler
 
