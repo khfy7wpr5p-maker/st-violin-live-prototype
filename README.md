@@ -1,7 +1,7 @@
 # st-violin-live-prototype
 
-VLP-03 tek sesli keman araştırması için yerel mikrofon ve YIN modülü sağlar.
-[Deney sonuçları ve sınırlar](docs/vlp-03.md) · [Mimari](docs/architecture.md)
+VLP-04, hedef notaya göre cent ölçümü ve olası yay değişimlerini ekler.
+[Entonasyon sonuçları](docs/vlp-04.md) · [Mikrofon ve YIN](docs/vlp-03.md) · [Mimari](docs/architecture.md)
 
 ## Yerel doğrulama
 

@@ -2,6 +2,8 @@ import type { AudioFrame, PitchEngine } from './index.js'
 
 /** Monophonic YIN variant for the open-string experiment. */
 export class Yin implements PitchEngine {
+  rms = 0
+  confidence = 0
   readonly size: number
   private readonly rate: number
   private readonly curve: Float64Array
@@ -21,6 +23,8 @@ export class Yin implements PitchEngine {
     }
     let energy = 0
     for (const x of samples) energy += x * x
+    this.confidence = 0
+    this.rms = Math.sqrt(energy / this.size)
     if (energy < this.size * 0.00001) return null
 
     const width = this.size - this.curve.length
@@ -37,7 +41,9 @@ export class Yin implements PitchEngine {
       sum += difference
       this.curve[lag] = sum > 0 ? lag * difference / sum : 1
       if (lag > 1 && this.curve[lag - 1]! < 0.12 && this.curve[lag]! >= this.curve[lag - 1]!) {
-        return this.refine(lag - 1)
+        const hz = this.refine(lag - 1)
+        if (hz !== null) this.confidence = 1 - this.curve[lag - 1]!
+        return hz
       }
     }
     return null
