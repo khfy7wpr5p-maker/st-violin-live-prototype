@@ -1,3 +1,5 @@
+import { LiveFollower, type Location } from './follow.js'
+import type { ScoreEvent } from './musicxml.js'
 import { Intonation, type Observation, type Reading } from './intonation.js'
 
 type Session = { status: 'running', stop: () => Promise<void> }
@@ -67,4 +69,9 @@ export function startMic(report: (hz: number | null) => void) {
 export function startIntonation(midi: number, report: (reading: Reading | null) => void, a4 = 440) {
   const tracker = new Intonation(midi, a4)
   return openMic<Observation>(frame => report(tracker.update(frame)), true)
+}
+
+export function startFollowing(score: readonly ScoreEvent[], report: (location: Location) => void, a4 = 440) {
+  const live = new LiveFollower(score, a4)
+  return openMic<Observation>(frame => report(live.update(frame)), true)
 }

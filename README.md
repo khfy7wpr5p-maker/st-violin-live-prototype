@@ -1,6 +1,7 @@
 # st-violin-live-prototype
 
-VLP-04, hedef notaya göre cent ölçümü ve olası yay değişimlerini ekler.
+VLP-05 tek sesli MusicXML konum takibini mikrofon akışına bağlar.
+[Kurulum, desteklenen notalar ve karşılaştırma](docs/vlp-05.md)
 [Entonasyon sonuçları](docs/vlp-04.md) · [Mikrofon ve YIN](docs/vlp-03.md) · [Mimari](docs/architecture.md)
 
 ## Yerel doğrulama
