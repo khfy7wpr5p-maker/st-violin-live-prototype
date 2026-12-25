@@ -33,7 +33,7 @@ function pitch(note: Element) {
   if (rests.length) return null
   const p = pitches[0]!
   const step = steps.get(value(p, 'step') ?? '')
-  const octave = Number(value(p, 'octave') || NaN)
+  const octave = Number(value(p, 'octave') || Number.NaN)
   const alter = Number(value(p, 'alter') ?? 0)
   requireScore(step !== undefined && Number.isInteger(octave) && Number.isInteger(alter))
   const midi = (octave + 1) * 12 + step + alter
