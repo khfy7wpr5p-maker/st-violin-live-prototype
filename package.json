@@ -1,0 +1,13 @@
+{
+  "name": "st-violin-live-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "check:deps": "node scripts/check-deps.mjs"
+  },
+  "devDependencies": { "typescript": "5.9.3" }
+}

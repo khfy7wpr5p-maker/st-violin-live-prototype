@@ -1,1 +1,28 @@
-# st-violin-live-prototype-
+# st-violin-live-prototype
+
+VLP-02, tek sesli keman araştırması için bağımsız TypeScript altyapısıdır.
+Bu aşamada mikrofon, ses kaydı, gerçek perde algılama ve kullanıcı ekranı yoktur.
+
+## Yerel doğrulama
+
+Node.js 24 ve npm 11 ile proje kökünde çalıştırın.
+
+```sh
+npm ci --ignore-scripts --no-audit
+npm run check:deps
+npm test
+```
+
+`npm test` önce TypeScript derlemesini çalıştırır, ardından Node testlerini
+derlenen modüle uygular. Yalnızca derleme için `npm run build` kullanın.
+Çıktı `dist/` altındadır. İlk kurulumdan sonra testler ağ gerektirmez.
+
+## Denetimler
+
+CI temiz kurulum, bağımlılık kontrolü, derleme ve testleri çalıştırır.
+SonarCloud için GitHub Actions değişkenlerine `SONAR_ORGANIZATION` ve
+`SONAR_PROJECT_KEY`, gizli değerlere `SONAR_TOKEN` eklenmelidir.
+Eksik ayar taramayı durdurur. Dış çatallardan gelen PR'larda tarama atlanır.
+Kalite kontrolü için ayrı Sonar işinin sonucu gerekir.
+
+[Mimari ve ölçüm sınırları](docs/architecture.md)
