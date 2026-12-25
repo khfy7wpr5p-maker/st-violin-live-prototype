@@ -1,0 +1,5 @@
+dist/
+node_modules/
+.scannerwork/
+.env*
+/lcov.info
