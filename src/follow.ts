@@ -106,6 +106,8 @@ export class Follower {
 
 /** Supply one observation per 20 ms. A missing input is not a written rest. */
 export class LiveFollower {
+  private latest: ReturnType<Intonation["update"]> = null
+  get reading() { return this.latest }
   private readonly tracker: Intonation
   private readonly follower: Follower
   private ms = 0
@@ -120,6 +122,7 @@ export class LiveFollower {
     const at = this.ms
     this.ms += 20
     const reading = this.tracker.update(frame)
+    this.latest = reading
     if (frame?.hz === null && frame.rms >= 0 && frame.rms < 0.0032) {
       this.interrupted = false
       return this.follower.silence(at)

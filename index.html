@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#153e39">
+<title>Keman çalışması · ST Violin</title>
+<link rel="stylesheet" href="./screen.css">
+<script type="module" src="./dist/screen.js"></script>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand"><svg width="34" height="34" aria-hidden="true" viewBox="0 0 34 34"><path stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round" d="M4 14v7m6-13v18m7-23v28m7-22v16m6-12v8"/></svg>ST Violin</div>
+  <span id="status" role="status">Mikrofon kapalı</span>
+</div></header>
+<main>
+  <div class="intro">
+    <div><p class="kicker">Keman çalışması</p><h1 id="title">Açık teller</h1></div>
+    <div class="actions">
+      <button id="reset" hidden>Örneğe dön</button>
+      <label class="upload"><input id="file" type="file" accept=".xml,.musicxml" aria-label="MusicXML aç">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v13h18V7H11L9 4H3v3M12 10v7m-3-4h6"/></svg>MusicXML aç
+      </label>
+    </div>
+  </div>
+  <p id="error" role="alert"></p>
+  <section class="sheet" aria-label="Nota takibi">
+    <div class="line"><strong id="position"></strong><span id="counter"></span></div>
+    <div id="staff" role="img" aria-label="Nota sırası"></div>
+    <div class="line lower"><span id="state">Başlamaya hazır</span><span id="next"></span></div>
+  </section>
+  <section class="metrics" aria-label="Anlık sonuçlar">
+    <div class="tile"><h2>Hedef nota</h2><b id="target">—</b><span id="expected"></span></div>
+    <div class="tile"><h2>Duyulan nota</h2><b id="heard">—</b><span id="frequency"></span></div>
+    <div class="tile gauge">
+      <div class="line"><h2>Entonasyon</h2><strong id="direction">Ölçüm yok</strong></div>
+      <div><b id="cents">—</b> cent</div>
+      <div class="meter" aria-hidden="true"><i id="needle" hidden></i></div>
+      <div class="scale" aria-hidden="true"><span>−50</span><span>0</span><span>+50</span></div>
+    </div>
+  </section>
+  <div class="controls">
+    <label>La referansı<select id="tuning"><option value="440">440 Hz</option><option value="442">442 Hz</option></select></label>
+    <label>VoiceOver duyurusu<select id="voice" aria-describedby="warning tip"><option value="off">Kapalı</option><option value="measure">Ölçü değişince</option><option value="note">Nota değişince</option></select></label>
+    <button id="toggle" disabled><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-3 0h6"/></svg><span id="action">Mikrofonu başlat</span></button>
+  </div>
+  <p id="warning" role="status"></p>
+  <p class="hint" id="tip">Ses cihazda işlenir ve kaydedilmez. Dosyanız cihazınızda kalır.</p>
+  <div id="cue" class="sr" aria-live="polite" aria-atomic="true"></div>
+  <details><summary>Çalışma ve erişilebilirlik ipuçları</summary>
+    <p>Örnekte Sol, Re, La ve Mi tellerini sırayla çalın. Mi telinde yeniden yay çekip geri dönün. Kendi çalışmanız için tek sesli .musicxml veya .xml dosyası açın.</p>
+    <p>Portede nota yükseklikleri ve suslar sadeleştirilerek gösterilir. Aralıklar ritmi temsil etmez. Eksi değer pes, artı değer tizdir. Merkez aralığı ±5 centtir. Gösterge ±50 centle sınırlıdır, sayısal değer tüm farkı gösterir.</p>
+    <p>Duyurular için cihazınızın ekran okuyucusunu açın. Canlı bildirimler en sık 1,5 saniyede bir yapılır. Durdurup yeniden başlattığınızda çalışma başa döner.</p>
+  </details>
+</main>
+</body></html>

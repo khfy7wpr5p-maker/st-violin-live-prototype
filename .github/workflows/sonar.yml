@@ -34,6 +34,9 @@ jobs:
       - name: Verify LCOV source mapping
         run: |
           grep -Fx 'SF:src/index.ts' lcov.info
+          grep -Fx 'SF:src/practice.ts' lcov.info
+          grep -Fx 'SF:src/staff.ts' lcov.info
+          grep -Fx 'SF:src/screen.ts' lcov.info
           grep -Fx 'SF:src/follow.ts' lcov.info
           grep -Fx 'SF:src/musicxml.ts' lcov.info
           grep -Fx 'SF:src/intonation.ts' lcov.info

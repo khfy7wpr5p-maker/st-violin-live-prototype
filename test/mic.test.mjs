@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { startMic, startIntonation, startFollowing } from '../dist/mic.js'
+import { startMic, startIntonation, startFollowing, startPractice } from '../dist/mic.js'
 
 test('unavailable input', async () => {
   assert.equal((await startMic(() => {})).status, 'unsupported')
@@ -74,4 +74,18 @@ test('microphone refusal, initialization failure and cleanup', async t => {
   for (let i = 0; i < 3; i++) node.port.onmessage({ data: {hz: 440, rms: 0.2, confidence: 1} })
   assert.equal(locations.at(-1).position.index, 0)
   await follow.stop()
+  const abort = new AbortController()
+  const results = []
+  const score = [{ index: 0, midi: 69, beat: 1, measure: "1", quarter: 0, duration: 1 }]
+  const run = () => startPractice(score, 440, (loc,pitch) => results.push([loc,pitch]), () => results.push("ended"), abort.signal)
+  const practice = await run()
+  assert.equal(practice.status, "running")
+  for (let i = 0; i < 3; i++) node.port.onmessage({ data: {hz: 440, rms: 0.2, confidence: 1} })
+  assert.equal(results[2][1].hz,440)
+  node.onprocessorerror()
+  assert.equal(results.at(-1),"ended")
+  abort.abort()
+  const prior = stopped
+  assert.equal((await run()).status,"unavailable")
+  assert.equal(stopped,prior + 1)
 })

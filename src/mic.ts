@@ -10,7 +10,7 @@ function stopTracks(stream: MediaStream) {
 }
 
 async function connect<T>(stream: MediaStream, context: AudioContext,
-                       report: (data: T | null) => void, observations: boolean): Promise<Session> {
+                       report: (data: T | null) => void, observations: boolean, ended?: () => void): Promise<Session> {
   await context.resume()
   await context.audioWorklet.addModule(new URL('./worklet.js', import.meta.url))
   const node = new AudioWorkletNode(context, 'violin-yin', {
@@ -34,6 +34,7 @@ async function connect<T>(stream: MediaStream, context: AudioContext,
     if (!active) return
     void stop()
     report(null)
+    ended?.()
   }
   track.addEventListener('mute', () => { if (active) report(null) })
   track.addEventListener('ended', lost, { once: true })
@@ -43,7 +44,7 @@ async function connect<T>(stream: MediaStream, context: AudioContext,
   return { status: 'running', stop }
 }
 
-async function openMic<T>(report: (data: T | null) => void, observations: boolean): Promise<Session | Failure> {
+async function openMic<T>(report: (data: T | null) => void, observations: boolean, ended?: () => void, signal?: AbortSignal): Promise<Session | Failure> {
   if (!globalThis.navigator?.mediaDevices?.getUserMedia ||
       !globalThis.AudioContext || !globalThis.AudioWorkletNode) return { status: 'unsupported' }
   let stream: MediaStream | undefined
@@ -52,11 +53,23 @@ async function openMic<T>(report: (data: T | null) => void, observations: boolea
     stream = await navigator.mediaDevices.getUserMedia({
       audio: { channelCount: 1, echoCancellation: false, autoGainControl: false, noiseSuppression: false }
     })
+    signal?.throwIfAborted()
     context = new AudioContext({ sampleRate: 48000 })
-    return await connect(stream, context, report, observations)
+    const input = stream
+    const audio = context
+    const cancel = () => {
+      stopTracks(input)
+      void audio.close()
+    }
+    signal?.addEventListener('abort',cancel,{once:true})
+    try {
+      return await connect(stream, context, report, observations, ended)
+    } finally {
+      signal?.removeEventListener('abort',cancel)
+    }
   } catch (error) {
     if (stream) stopTracks(stream)
-    await context?.close()
+    if (context && context.state !== 'closed') await context.close()
     const denied = error instanceof DOMException && error.name === 'NotAllowedError'
     return { status: denied ? 'denied' : 'unavailable' }
   }
@@ -74,4 +87,11 @@ export function startIntonation(midi: number, report: (reading: Reading | null) 
 export function startFollowing(score: readonly ScoreEvent[], report: (location: Location) => void, a4 = 440) {
   const live = new LiveFollower(score, a4)
   return openMic<Observation>(frame => report(live.update(frame)), true)
+}
+
+export function startPractice(score: readonly ScoreEvent[], a4: number,
+                              report: (position: Location, pitch: Reading | null) => void,
+                              ended: () => void, signal: AbortSignal) {
+  const live = new LiveFollower(score, a4)
+  return openMic<Observation>(frame => report(live.update(frame), live.reading), true, ended, signal)
 }

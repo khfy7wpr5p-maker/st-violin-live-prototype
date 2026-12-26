@@ -1,4 +1,4 @@
-# VLP-05 mimarisi
+# VLP-06 mimarisi
 
 Çağıran bileşen tek kanallı Float32 tamponunu, Hz cinsinden örnekleme hızını
 ve oturumdaki ilk örnek indeksini sağlar. analyzeFrame üst veriyi doğrular ve
@@ -54,3 +54,14 @@ başlangıcı çıkarır. Follower, notaları ve susları aynı olay numaraları
 izler. Sonuçtaki position son kabul edilen konumdur. Durum belirsizse
 tüketici bu konumu doğru eşleşme olarak saymamalıdır. Python karşılaştırma
 aracı yalnızca bench dizininde çalışır. [Deney raporu](vlp-05.md)
+
+## VLP-06 bağımsız ekran
+
+index.html ve screen.css derlenen dist/screen.js modülünü kullanır.
+startPractice aynı LiveFollower güncellemesinden konumu ve perdeyi alır.
+Ek bir mikrofon akışı açılmaz. practice.ts hedef, ölçüm ve duyuru metinlerini
+üretir. staff.ts yalnızca görünür nota grubunu SVG olarak çizer. Ekran
+okuyucusu için metin karşılığı vardır. Girişler metin olarak işlenir.
+Dosya ve referans seçimi oturum boyunca kilitlenir. Arka plana geçme,
+geciken izin ve sonlandırma sırasında MediaStream kapatılır.
+[Deney ve doğrulama sınırları](vlp-06.md)
